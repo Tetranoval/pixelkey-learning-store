@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Админ-панель — PIXELKEY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('pixelkey-theme')||'light'</script>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <main class="admin-shell" id="login-view">
+    <a class="admin-brand" href="/"><span class="brand-mark">✳</span><span>pixel<span>key</span></span></a>
+    <button class="admin-theme-toggle" data-theme-toggle type="button" aria-label="Включить тёмную тему" title="Сменить тему">☾</button>
+    <form class="login-card" id="login-form">
+      <div class="admin-kicker">УПРАВЛЕНИЕ МАГАЗИНОМ</div>
+      <h1>С возвращением.</h1>
+      <p>Войди, чтобы управлять каталогом и заказами.</p>
+      <label>ЭЛЕКТРОННАЯ ПОЧТА<input name="email" type="email" required autocomplete="username" placeholder="admin@pixelkey.local"></label>
+      <label>ПАРОЛЬ<input name="password" type="password" required autocomplete="current-password" placeholder="••••••••••"></label>
+      <button class="admin-button" type="submit">Войти в админ-панель <span>↗</span></button>
+      <div class="login-error" id="login-error" role="alert"></div>
+      <a class="back-link" href="/">← Вернуться в магазин</a>
+    </form>
+      <span class="login-foot">PIXELKEY · УПРАВЛЕНИЕ МАГАЗИНОМ</span>
+  </main>
+
+  <main class="dashboard" id="dashboard-view" hidden>
+    <aside class="sidebar">
+      <a class="admin-brand" href="/"><span class="brand-mark">✳</span><span>pixel<span>key</span></span></a>
+      <div class="sidebar-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <button class="side-link active" data-page="overview"><span>⌂</span> Обзор</button>
+      <button class="side-link" data-page="products"><span>▧</span> Товары</button>
+      <button class="side-link" data-page="orders"><span>↗</span> Заказы <span class="side-count" id="order-count">0</span></button>
+      <div class="sidebar-bottom"><a href="/" target="_blank">Открыть магазин ↗</a></div>
+    </aside>
+    <section class="dashboard-main">
+      <header class="dash-header"><div><span class="dash-date" id="today"></span><h1 id="page-title">Обзор</h1></div><div class="dash-tools"><button class="admin-theme-toggle" data-theme-toggle type="button" aria-label="Включить тёмную тему" title="Сменить тему">☾</button><div class="admin-profile-wrap"><button class="admin-profile" id="admin-profile-toggle" aria-expanded="false"><span class="profile-avatar">P</span><span><strong>Администратор</strong><small id="admin-email"></small></span><span class="profile-chevron">⌄</span></button><div class="profile-menu" id="admin-profile-menu" hidden><strong>Администратор</strong><span id="profile-menu-email"></span><button id="logout">Выйти из аккаунта ↗</button></div></div></div></header>
+      <section class="dash-page" id="page-overview"><div class="stat-grid"><article class="stat-card"><span>ТОВАРЫ В КАТАЛОГЕ</span><strong id="stat-products">0</strong><small>активные позиции</small><i>▧</i></article><article class="stat-card"><span>ЗАКАЗЫ</span><strong id="stat-orders">0</strong><small>всего оформлено</small><i>↗</i></article><article class="stat-card"><span>ВЫРУЧКА</span><strong id="stat-revenue">0 ₽</strong><small>по оформленным заказам</small><i>◌</i></article></div><div class="panel-card"><div class="panel-heading"><div><span class="panel-kicker">ПОСЛЕДНИЕ СОБЫТИЯ</span><h2>Новые заказы</h2></div><button class="quiet-button" data-go="orders">Все заказы ↗</button></div><div id="recent-orders"></div></div><div class="overview-insights"><article class="panel-card"><div class="panel-heading"><div><span class="panel-kicker">РАЗБИВКА</span><h2>Заказы по статусам</h2></div></div><div id="status-breakdown" class="status-breakdown"></div></article><article class="panel-card"><div class="panel-heading"><div><span class="panel-kicker">СПРОС</span><h2>Популярные товары</h2></div></div><div id="popular-products" class="popular-products"></div></article></div></section>
+      <section class="dash-page" id="page-products" hidden><div class="panel-card"><div class="panel-heading"><div><span class="panel-kicker">КАТАЛОГ</span><h2>Товары</h2></div><button class="admin-button compact" id="new-product">＋ Добавить товар</button></div><div class="table-wrap"><table><thead><tr><th>НАЗВАНИЕ</th><th>ПЛАТФОРМА</th><th>ЦЕНА</th><th>ВИДИМОСТЬ</th><th></th></tr></thead><tbody id="products-table"></tbody></table></div></div></section>
+      <section class="dash-page" id="page-orders" hidden><div class="panel-card"><div class="panel-heading"><div><span class="panel-kicker">ЗАКАЗЫ МАГАЗИНА</span><h2>Заказы</h2></div></div><div class="order-tools"><label class="order-search">⌕<input id="order-search" type="search" placeholder="Найти по номеру, почте или товару" aria-label="Поиск по заказам"></label><select id="order-status-filter" aria-label="Фильтр заказов по статусу"><option value="">Все статусы</option><option>Новый</option><option>Оплачен</option><option>В работе</option><option>Выполнен</option><option>Отменён</option></select><span id="order-results-count"></span></div><div class="table-wrap"><table class="orders-table"><thead><tr><th>ЗАКАЗ</th><th>ПОКУПАТЕЛЬ</th><th>СОСТАВ</th><th>СУММА</th><th>СТАТУС</th></tr></thead><tbody id="orders-table"></tbody></table></div></div></section>
+    </section>
+  </main>
+  <dialog class="edit-dialog" id="product-dialog"><form class="edit-form" id="product-form"><button type="button" class="dialog-x" id="product-close" aria-label="Закрыть">×</button><span class="panel-kicker">КАТАЛОГ</span><h2 id="product-form-title">Новый товар</h2><input name="id" type="hidden"><label>Название<input name="title" required maxlength="100"></label><div class="edit-grid"><label>Платформа<input name="platform" required maxlength="60" placeholder="PC · Steam"></label><label>Категория<select name="category"><option>RPG</option><option>Приключения</option><option>Инди</option><option>Услуги</option><option>Экшены</option><option>Игра</option></select></label></div><div class="edit-grid"><label>Цена, ₽<input name="price" type="number" min="1" max="1000000" required></label><label>Старая цена, ₽<input name="old_price" type="number" min="1" max="1000000"></label></div><div class="edit-grid"><label>Плашка<input name="badge" maxlength="30" placeholder="Хит"></label><label>Цвет<select name="color"><option value="violet">Фиолетовый</option><option value="blue">Синий</option><option value="orange">Оранжевый</option><option value="green">Зелёный</option><option value="red">Красный</option><option value="teal">Бирюзовый</option></select></label></div><label>Описание в каталоге<textarea name="description" required maxlength="500" rows="2"></textarea></label><div class="game-detail-fields"><div class="edit-grid"><label>Год выхода<input name="release_year" type="number" min="1970" max="2100" placeholder="2023"></label><span class="panel-kicker">ДЕТАЛИ КАРТОЧКИ ИГРЫ</span></div><label>Синопсис<textarea name="synopsis" maxlength="1000" rows="3" placeholder="О чём игра"></textarea></label><label>Минимальные системные требования<textarea name="requirements" maxlength="1000" rows="3" placeholder="ОС, процессор, память, видеокарта, место на диске"></textarea></label></div><label class="checkbox-label"><input name="active" type="checkbox" checked> Показывать в магазине</label><p class="edit-error" id="edit-error" role="alert"></p><button class="admin-button" type="submit">Сохранить изменения <span>↗</span></button></form></dialog>
+  <div class="admin-toast" id="admin-toast" role="status"></div>
+</body>
+</html>
