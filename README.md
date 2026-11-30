@@ -27,7 +27,17 @@ node server.js
 New-NetFirewallRule -DisplayName "PIXELKEY local network" -Direction Inbound -Protocol TCP -LocalPort 3000 -Action Allow -Profile Private -RemoteAddress LocalSubnet
 ```
 
-Удалить это правило можно командой `Remove-NetFirewallRule -DisplayName "PIXELKEY local network"`. Доступ через этот адрес работает только пока сервер включён и устройства находятся в одной локальной сети. Чтобы преподаватель мог зайти из другой сети, понадобится отдельный интернет-хостинг. GitHub Pages не запускает этот Node.js-сервер и SQLite.
+Удалить это правило можно командой `Remove-NetFirewallRule -DisplayName "PIXELKEY local network"`. Доступ через этот адрес работает только пока сервер включён и устройства находятся в одной локальной сети. Для показа из другой сети используйте временный туннель ниже.
+
+## Временная ссылка для показа из другой сети
+
+Для разовой проверки можно открыть сайт через Cloudflare Quick Tunnel. Установите `cloudflared` с [официальной страницы Cloudflare](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) и оставьте сервер запущенным. Во втором окне PowerShell выполните:
+
+```powershell
+& "$env:LOCALAPPDATA\PixelkeyTools\cloudflared.exe" tunnel --url http://localhost:3000
+```
+
+Передайте преподавателю выданный HTTPS-адрес `trycloudflare.com`. Компьютер и оба окна терминала должны оставаться включёнными. Остановите туннель сочетанием `Ctrl+C` в его окне — ссылка перестанет работать. Она временная и не ограничивает посетителей по почте: открывайте её только тем, кому доверяете. База SQLite остаётся на компьютере и не переносится в Cloudflare.
 
 База `data/pixelkey.sqlite` создаётся при первом запуске автоматически и заполняется примерами товаров. Она исключена из Git. Удалите файл базы, чтобы пересоздать её с исходным каталогом.
 
